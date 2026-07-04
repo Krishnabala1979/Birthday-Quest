@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Birthday Quest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    <div class="sparkle-layer" aria-hidden="true"></div>
+    <div class="star-layer" aria-hidden="true"></div>
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+    <main id="app">
+        <section id="home" class="screen active">
+            <p class="eyebrow">A midnight mission awaits</p>
+            <h1 class="title" id="questTitle" tabindex="0">🎂 Birthday Quest</h1>
+            <p class="subtitle">A special quest has been prepared...</p>
+            <button id="startBtn" type="button">Begin Quest ✨</button>
+            <p id="homeHint" class="hidden-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="loading" class="screen">
+            <div class="loading-stage" aria-hidden="true">
+                <div class="loading-orbit"></div>
+                <div class="loading-core">💙</div>
+            </div>
+            <p class="eyebrow">Cinematic birthday protocol</p>
+            <h1 id="loadingTitle">Initializing.</h1>
+            <p id="loadingText">Starting Birthday Quest...</p>
+            <div class="loading-bar" aria-hidden="true">
+                <div id="progress"></div>
+            </div>
+            <p id="percent">0%</p>
+        </section>
+
+        <section id="birthday" class="screen">
+            <h1 class="birthday-title reveal-item">🎉 Happy Birthday 🎉</h1>
+            <h2 class="name reveal-item">Niraa 💙</h2>
+            <p class="birthday-message reveal-item">Today is all about you.</p>
+            <button id="giftBtn" class="reveal-item" type="button">Open Your Gifts 🎁</button>
+        </section>
+
+        <section id="gifts" class="screen">
+            <p class="eyebrow">Choose a treasure</p>
+            <h1>Choose Your Gift 🎁</h1>
+            <div class="quest-progress" aria-live="polite">
+                <span>Quest Progress</span>
+                <strong id="giftProgressText">0 / 3 Gifts Opened</strong>
+                <div class="mini-progress" aria-hidden="true">
+                    <div id="giftProgressBar"></div>
+                </div>
+            </div>
+            <div class="gift-grid">
+                <button class="gift-card" id="memoryCard" type="button" data-gift="memories">
+                    <span class="gift-check" aria-hidden="true">✅</span>
+                    <span class="gift-icon">📸</span>
+                    <span class="gift-title">Memories</span>
+                    <span class="gift-status">Tap to open</span>
+                </button>
+                <button class="gift-card" id="letterCard" type="button" data-gift="letter">
+                    <span class="gift-check" aria-hidden="true">✅</span>
+                    <span class="gift-icon">💌</span>
+                    <span class="gift-title">Letter</span>
+                    <span class="gift-status">Tap to open</span>
+                </button>
+                <button class="gift-card" id="surpriseCard" type="button" data-gift="surprise">
+                    <span class="gift-check" aria-hidden="true">✅</span>
+                    <span class="gift-icon">✨</span>
+                    <span class="gift-title">Final Surprise</span>
+                    <span class="gift-status">Tap to open</span>
+                </button>
+            </div>
+            <p id="randomWish" class="random-wish" aria-live="polite"></p>
+        </section>
+
+        <section id="gallery" class="screen">
+            <p class="eyebrow">Little pieces of the story</p>
+            <h1>📸 Memories</h1>
+            <div class="gallery">
+                <img src="images/photo1.jpg.jpeg" alt="Birthday memory 1">
+                <img src="images/photo2.jpg.jpeg" alt="Birthday memory 2">
+                <img src="images/photo3.jpg.jpeg" alt="Birthday memory 3">
+                <img src="images/photo4.jpg.jpeg" alt="Birthday memory 4">
+            </div>
+            <button id="backToGiftsFromGallery" type="button">Back to Gifts</button>
+        </section>
+
+        <section id="letter" class="screen">
+            <p class="eyebrow">A note from the heart</p>
+            <div class="letter-box" aria-live="polite">
+                <p class="letter-line">Happy Birthday Niraa 💙</p>
+                <p class="letter-line">I wanted to make something different instead of sending a simple message.</p>
+                <p class="letter-line">I hope this little Birthday Quest made you smile.</p>
+                <p class="letter-line">Have an amazing year ahead!</p>
+                <p class="letter-line signature">— Krishna ❤️</p>
+            </div>
+            <div class="button-row">
+                <button id="backToGiftsFromLetter" type="button">Back to Gifts</button>
+                <button id="finalBtn" type="button">Final Surprise ✨</button>
+            </div>
+        </section>
+
+        <section id="finale" class="screen">
+            <p class="eyebrow">Quest complete</p>
+            <h1>🎆 Quest Complete!</h1>
+            <h2>Happy Birthday Niraa 💙</h2>
+            <p>Thank you for taking this Birthday Quest.</p>
+            <p>Made with ❤️ by Krishna</p>
+            <button id="restartBtn" type="button">Back to Gifts</button>
+        </section>
+    </main>
+
+    <div id="secretPanel" class="secret-panel" hidden>
+        <div class="secret-card" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+            <button id="secretClose" class="secret-close" type="button" aria-label="Close secret message">×</button>
+            <p class="eyebrow">Secret unlocked</p>
+            <h2 id="secretTitle">Developer Note</h2>
+            <p id="secretMessage"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
